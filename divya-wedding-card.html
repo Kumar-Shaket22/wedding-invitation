@@ -1,0 +1,1513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#3b1018">
+  <meta name="description" content="A wedding invitation from Divya and Saket. Join us in Patna, Bihar, as we celebrate their wedding.">
+  <title>Divya &amp; Saket — Wedding Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amita:wght@400;700&family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Noto+Serif+Devanagari:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --wine: #49131f;
+      --wine-deep: #260a12;
+      --gold: #a77a2a;
+      --gold-light: #d7bc7c;
+      --ink: #3c2a25;
+      --muted: #75645a;
+      --paper: #fffaf0;
+      --paper-deep: #f5ead5;
+      --display: "Cinzel", Georgia, serif;
+      --script: "Great Vibes", cursive;
+      --body: "Cormorant Garamond", Georgia, serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: var(--body);
+      background:
+        radial-gradient(ellipse at 50% 5%, rgba(181, 111, 71, .22), transparent 34rem),
+        radial-gradient(ellipse at 50% 100%, rgba(126, 46, 51, .25), transparent 38rem),
+        linear-gradient(145deg, #260a12, #581c29 48%, #2f0d17);
+    }
+
+    body.gate-open { overflow: hidden; }
+
+    a { color: inherit; }
+
+    .entry-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      overflow-y: auto;
+      padding: 0;
+      background:
+        radial-gradient(ellipse at 50% 20%, rgba(181, 111, 71, .35), transparent 30rem),
+        linear-gradient(145deg, #260a12, #581c29 48%, #2f0d17);
+      opacity: 1;
+      visibility: visible;
+      transition: opacity .75s ease, visibility .75s ease;
+    }
+
+    .entry-gate.is-opening {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .language-toggle {
+      position: fixed;
+      top: max(1rem, env(safe-area-inset-top));
+      right: max(1rem, env(safe-area-inset-right));
+      z-index: 60;
+      min-width: 4.25rem;
+      padding: .55rem .8rem;
+      border: 1px solid var(--gold-light);
+      color: var(--wine);
+      background: var(--paper);
+      box-shadow: 0 .25rem .8rem rgba(10, 0, 3, .25);
+      cursor: pointer;
+      font-family: var(--display);
+      font-size: .68rem;
+      letter-spacing: .06em;
+    }
+
+    .language-toggle:hover,
+    .language-toggle:focus-visible {
+      background: var(--paper-deep);
+      outline: 2px solid var(--gold-light);
+      outline-offset: 2px;
+    }
+
+    .entry-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 100vh;
+      min-height: 100dvh;
+      padding: max(4.5rem, env(safe-area-inset-top)) max(1.35rem, env(safe-area-inset-right)) max(2rem, env(safe-area-inset-bottom)) max(1.35rem, env(safe-area-inset-left));
+      overflow: hidden;
+      text-align: center;
+      color: var(--ink);
+      background: linear-gradient(160deg, var(--paper), #fbf3e3 60%, var(--paper-deep));
+      border: 1px solid var(--gold-light);
+      box-shadow: 0 1.5rem 4rem rgba(10, 0, 3, .45);
+    }
+
+    .entry-card::before {
+      position: absolute;
+      inset: .55rem;
+      border: 1px solid rgba(167, 122, 42, .38);
+      content: "";
+      pointer-events: none;
+    }
+
+    .entry-blessing {
+      margin: .25rem 0 .45rem;
+      color: var(--gold);
+      font-size: 1.1rem;
+      letter-spacing: .12em;
+    }
+
+    .entry-title {
+      margin: 0;
+      color: var(--wine);
+      font-family: var(--display);
+      font-size: clamp(.85rem, 3vw, 1.1rem);
+      font-weight: 500;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .entry-names {
+      margin: .4rem 0 1rem;
+      color: var(--wine);
+      font-family: var(--script);
+      font-size: clamp(2.8rem, 8vw, 4rem);
+      line-height: 1;
+    }
+
+    .entry-images {
+      display: grid;
+      grid-template-columns: 1fr;
+      width: 100%;
+      max-width: 290px;
+      gap: .75rem;
+      margin: 0 auto 1.15rem;
+    }
+
+    .entry-image {
+      min-width: 0;
+      margin: 0;
+      padding: .35rem;
+      border: 1px solid rgba(167, 122, 42, .4);
+      background: rgba(255, 255, 255, .75);
+    }
+
+    .entry-image img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 2 / 3;
+      object-fit: cover;
+    }
+
+    .entry-image figcaption {
+      padding: .3rem .1rem .1rem;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    .entry-ribbon-wrap {
+      position: relative;
+      display: block;
+      width: min(100%, 300px);
+      margin: 0 auto;
+    }
+
+    .entry-ribbon-wrap::before,
+    .entry-ribbon-wrap::after {
+      position: absolute;
+      top: .35rem;
+      width: 1.1rem;
+      height: calc(100% - .7rem);
+      background: #5b1522;
+      content: "";
+    }
+
+    .entry-ribbon-wrap::before {
+      left: -.75rem;
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 0 72%, 28% 50%, 0 28%);
+    }
+
+    .entry-ribbon-wrap::after {
+      right: -.75rem;
+      clip-path: polygon(0 0, 100% 0, 100% 28%, 72% 50%, 100% 72%, 100% 100%, 0 100%);
+    }
+
+    .entry-ribbon {
+      position: relative;
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: .9rem 2rem;
+      border: 1px solid #f5df9b;
+      color: var(--paper);
+      background: linear-gradient(135deg, #7a1e2d, #a77a2a 52%, #7a1e2d);
+      box-shadow: 0 .5rem 1.3rem rgba(73, 19, 31, .22);
+      cursor: pointer;
+      font-family: var(--display);
+      font-size: .7rem;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      transition: filter .2s ease, transform .2s ease;
+    }
+
+    .entry-ribbon:hover,
+    .entry-ribbon:focus-visible {
+      filter: brightness(1.12);
+      transform: translateY(-2px);
+    }
+
+    .petal-field {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .falling-petal {
+      position: absolute;
+      top: -2.5rem;
+      height: auto;
+      object-fit: contain;
+      opacity: 0;
+      filter: drop-shadow(0 1px 2px rgba(63, 23, 31, .18));
+      animation: petal-shower var(--petal-duration) linear var(--petal-delay) forwards;
+    }
+
+    @keyframes petal-shower {
+      0% { opacity: 0; transform: translate3d(0, -4vh, 0) rotate(0deg); }
+      10% { opacity: .9; }
+      100% { opacity: 0; transform: translate3d(var(--petal-drift), 110vh, 0) rotate(640deg); }
+    }
+
+    .skip-link {
+      position: absolute;
+      top: 1rem;
+      left: 1rem;
+      z-index: 5;
+      padding: .7rem 1rem;
+      transform: translateY(-180%);
+      background: var(--paper);
+      color: var(--wine);
+    }
+
+    .skip-link:focus { transform: translateY(0); }
+
+    .page {
+      min-height: 100vh;
+      min-height: 100dvh;
+    }
+
+    .invitation {
+      position: relative;
+      width: 100%;
+      min-height: 100vh;
+      min-height: 100dvh;
+      overflow: hidden;
+      padding: clamp(1.5rem, 6vw, 4.5rem);
+      padding-top: max(5rem, env(safe-area-inset-top));
+      padding-right: max(clamp(1.5rem, 6vw, 4.5rem), env(safe-area-inset-right));
+      padding-bottom: max(clamp(1.5rem, 6vw, 4.5rem), env(safe-area-inset-bottom));
+      padding-left: max(clamp(1.5rem, 6vw, 4.5rem), env(safe-area-inset-left));
+      text-align: center;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(255,255,255,.92), transparent 55%),
+        linear-gradient(160deg, var(--paper), #fbf3e3 60%, var(--paper-deep));
+      border: 1px solid rgba(215, 188, 124, .78);
+      box-shadow: 0 2rem 5rem rgba(10, 0, 3, .35);
+      isolation: isolate;
+    }
+
+    .invitation::before,
+    .invitation::after {
+      position: absolute;
+      z-index: -1;
+      content: "";
+      pointer-events: none;
+    }
+
+    .invitation::before {
+      inset: .65rem;
+      border: 1px solid rgba(167, 122, 42, .38);
+    }
+
+    .invitation::after {
+      top: -8rem;
+      left: 50%;
+      width: 25rem;
+      height: 25rem;
+      transform: translateX(-50%);
+      border: 1px solid rgba(167, 122, 42, .11);
+      border-radius: 50%;
+      box-shadow: 0 0 0 1.8rem rgba(167, 122, 42, .035), 0 0 0 3.6rem rgba(167, 122, 42, .025);
+    }
+
+    .ganesh {
+      margin: 0 0 .45rem;
+      color: var(--gold);
+      font-size: 1.1rem;
+      letter-spacing: .12em;
+    }
+
+    .eyebrow,
+    .date,
+    .section-heading,
+    .event-date,
+    .location {
+      font-family: var(--display);
+      text-transform: uppercase;
+      letter-spacing: .18em;
+    }
+
+    .eyebrow {
+      margin: 0;
+      color: var(--muted);
+      font-size: .68rem;
+    }
+
+    .ornament {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: .75rem;
+      margin: 1rem auto;
+      color: var(--gold);
+      font-size: 1rem;
+    }
+
+    .ornament::before,
+    .ornament::after {
+      width: min(18vw, 5rem);
+      height: 1px;
+      content: "";
+      background: linear-gradient(90deg, transparent, var(--gold-light));
+    }
+
+    .ornament::after { transform: rotate(180deg); }
+
+    h1 {
+      margin: 0;
+      color: var(--wine);
+      font-family: var(--script);
+      font-size: clamp(3.8rem, 12vw, 7rem);
+      font-weight: 400;
+      line-height: .95;
+    }
+
+    .ampersand {
+      display: block;
+      margin: .25rem 0;
+      color: var(--gold);
+      font-family: var(--script);
+      font-size: clamp(2.4rem, 7vw, 3.5rem);
+      line-height: 1;
+    }
+
+    .portrait {
+      width: min(100%, 390px);
+      margin: 1.8rem auto 1.5rem;
+      padding: .5rem;
+      border: 1px solid var(--gold-light);
+      background: rgba(255, 255, 255, .64);
+      box-shadow: 0 1rem 2rem rgba(74, 37, 26, .12);
+      transform: rotate(-1deg);
+    }
+
+    .portrait img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+    }
+
+    .invite-copy {
+      max-width: 34rem;
+      margin: 0 auto;
+      color: var(--muted);
+      font-size: clamp(1.2rem, 3vw, 1.5rem);
+      line-height: 1.4;
+    }
+
+    .date {
+      margin: 1.2rem 0 .4rem;
+      color: var(--wine);
+      font-size: clamp(.85rem, 2.5vw, 1rem);
+      font-weight: 600;
+    }
+
+    .location {
+      margin: 0;
+      color: var(--muted);
+      font-size: .72rem;
+    }
+
+    .details-link {
+      display: inline-block;
+      margin-top: 1.4rem;
+      padding: .8rem 1.35rem;
+      border: 1px solid var(--gold);
+      color: var(--wine);
+      font-family: var(--display);
+      font-size: .65rem;
+      letter-spacing: .14em;
+      text-decoration: none;
+      transition: color .2s ease, background-color .2s ease, transform .2s ease;
+    }
+
+    .details-link:hover,
+    .details-link:focus-visible {
+      transform: translateY(-2px);
+      color: var(--paper);
+      background: var(--wine);
+    }
+
+    .card-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: .55rem 1rem;
+      margin: 1.8rem 0 0;
+      padding: .8rem 0;
+      border-top: 1px solid rgba(167, 122, 42, .24);
+      border-bottom: 1px solid rgba(167, 122, 42, .24);
+    }
+
+    .card-nav a {
+      color: var(--muted);
+      font-family: var(--display);
+      font-size: .58rem;
+      letter-spacing: .1em;
+      text-decoration: none;
+    }
+
+    .card-nav a:hover,
+    .card-nav a:focus-visible { color: var(--wine); text-decoration: underline; }
+
+    .countdown {
+      margin: 2rem auto 0;
+      padding: 1.4rem 1rem;
+      border: 1px solid rgba(167, 122, 42, .35);
+      background: rgba(255, 255, 255, .4);
+    }
+
+    .countdown .section-heading { margin-bottom: .45rem; }
+
+    .countdown-subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .countdown-units {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: .55rem;
+      max-width: 27rem;
+      margin: 1rem auto 0;
+    }
+
+    .countdown-unit {
+      padding: .6rem .25rem;
+      border: 1px solid rgba(167, 122, 42, .22);
+      background: rgba(255, 250, 240, .7);
+    }
+
+    .countdown-number {
+      display: block;
+      color: var(--wine);
+      font-family: var(--display);
+      font-size: clamp(1.15rem, 5vw, 1.8rem);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .countdown-label {
+      display: block;
+      margin-top: .2rem;
+      color: var(--muted);
+      font-family: var(--display);
+      font-size: .5rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .countdown-message {
+      min-height: 1.3em;
+      margin: .8rem 0 0;
+      color: var(--wine);
+      font-size: 1rem;
+      font-style: italic;
+    }
+
+    .families {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: .8rem;
+      margin: 1.6rem auto 0;
+      max-width: 34rem;
+    }
+
+    .family {
+      padding: .9rem .7rem;
+      border-top: 1px solid rgba(167, 122, 42, .35);
+      border-bottom: 1px solid rgba(167, 122, 42, .35);
+    }
+
+    .family p { margin: 0; }
+
+    .family-label {
+      color: var(--gold);
+      font-family: var(--display);
+      font-size: .58rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .family-names {
+      margin-top: .3rem !important;
+      color: var(--wine);
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+
+    .celebrations {
+      margin: 3rem auto 0;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(167, 122, 42, .35);
+    }
+
+    .section-heading {
+      margin: 0 0 1.35rem;
+      color: var(--wine);
+      font-size: .8rem;
+      font-weight: 500;
+    }
+
+    .events {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: .8rem;
+      text-align: left;
+    }
+
+    .event {
+      min-height: 8rem;
+      padding: 1rem;
+      border: 1px solid rgba(167, 122, 42, .28);
+      background: rgba(255, 255, 255, .42);
+    }
+
+    .event-doodle {
+      display: block;
+      width: min(100%, 9rem);
+      height: auto;
+      margin: 0 auto .8rem;
+      mix-blend-mode: multiply;
+      transform-origin: center bottom;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .event-doodle { animation: doodle-sway 4.5s ease-in-out infinite; }
+      .event:nth-child(even) .event-doodle { animation-delay: -2.25s; }
+
+      @keyframes doodle-sway {
+        0%, 100% { transform: translateY(0) rotate(-1deg); }
+        50% { transform: translateY(-5px) rotate(1deg); }
+      }
+    }
+
+    .event-date {
+      margin: 0 0 .45rem;
+      color: var(--gold);
+      font-size: .62rem;
+      font-weight: 600;
+    }
+
+    .event-time,
+    .event-detail,
+    .event-location {
+      margin: .35rem 0 0;
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.2;
+    }
+
+    .event h3 {
+      margin: 0;
+      color: var(--wine);
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+
+    .map-link {
+      display: inline-block;
+      margin-top: .75rem;
+      color: var(--wine);
+      font-family: var(--display);
+      font-size: .58rem;
+      letter-spacing: .1em;
+      text-decoration-color: var(--gold-light);
+      text-underline-offset: .2em;
+    }
+
+    .memories,
+    .venue,
+    .rsvp,
+    .travel-tips {
+      margin: 3rem auto 0;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(167, 122, 42, .35);
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: .7rem;
+    }
+
+    .memory {
+      min-width: 0;
+      margin: 0;
+      padding: .45rem .45rem .65rem;
+      background: rgba(255, 255, 255, .72);
+      border: 1px solid rgba(167, 122, 42, .32);
+      box-shadow: 0 .4rem 1rem rgba(74, 37, 26, .08);
+    }
+
+    .memory img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 2 / 3;
+      object-fit: cover;
+    }
+
+    .memory figcaption {
+      margin-top: .45rem;
+      color: var(--wine);
+      font-size: .95rem;
+      line-height: 1.1;
+    }
+
+    .venue-card {
+      padding: 1.25rem;
+      border: 1px solid rgba(167, 122, 42, .3);
+      background: rgba(255, 255, 255, .42);
+    }
+
+    .venue-card h3 {
+      margin: 0;
+      color: var(--wine);
+      font-size: 1.4rem;
+    }
+
+    .venue-card p {
+      margin: .45rem 0 0;
+      color: var(--muted);
+      font-size: 1.05rem;
+      line-height: 1.3;
+    }
+
+    .venue-cards {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: .8rem;
+      text-align: left;
+    }
+
+    .venue-card h3 { font-size: 1.2rem; }
+
+    .venue-card .family-label { margin-top: 0; }
+
+    .tip-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: .8rem;
+      text-align: left;
+    }
+
+    .tip-card {
+      padding: 1rem;
+      border: 1px solid rgba(167, 122, 42, .3);
+      background: rgba(255, 255, 255, .42);
+    }
+
+    .tip-card h3 {
+      margin: 0;
+      color: var(--wine);
+      font-size: 1.15rem;
+    }
+
+    .tip-card p {
+      margin: .4rem 0 0;
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.3;
+    }
+
+    .weather {
+      margin: 2rem auto 0;
+      padding: 1.5rem 1rem;
+      border: 1px solid rgba(167, 122, 42, .3);
+      background: rgba(255, 255, 255, .42);
+    }
+
+    .weather .section-heading { margin-bottom: .6rem; }
+
+    .weather-summary {
+      max-width: 34rem;
+      margin: 0 auto;
+      color: var(--muted);
+      font-size: 1.05rem;
+      line-height: 1.35;
+    }
+
+    .weather-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: .55rem;
+      max-width: 31rem;
+      margin: 1rem auto;
+    }
+
+    .weather-stat {
+      padding: .65rem .35rem;
+      border: 1px solid rgba(167, 122, 42, .22);
+      background: rgba(255, 250, 240, .7);
+    }
+
+    .weather-value {
+      display: block;
+      color: var(--wine);
+      font-family: var(--display);
+      font-size: clamp(.85rem, 3vw, 1.1rem);
+    }
+
+    .weather-label {
+      display: block;
+      margin-top: .2rem;
+      color: var(--muted);
+      font-size: .85rem;
+      line-height: 1.15;
+    }
+
+    .weather-source {
+      margin: .7rem 0 0;
+      color: var(--muted);
+      font-size: .85rem;
+    }
+
+    .rsvp-copy {
+      max-width: 32rem;
+      margin: 0 auto;
+      color: var(--muted);
+      font-size: 1.15rem;
+      line-height: 1.4;
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: .7rem;
+      margin-top: 1.25rem;
+    }
+
+    .action-row .details-link { margin: 0; cursor: pointer; }
+
+    .action-status {
+      min-height: 1.4em;
+      margin: .8rem 0 0;
+      color: var(--muted);
+      font-size: .95rem;
+    }
+
+    .music {
+      margin-top: 1.8rem;
+      color: var(--muted);
+      font-size: .95rem;
+    }
+
+    .music audio {
+      display: block;
+      width: min(100%, 22rem);
+      height: 2.5rem;
+      margin: .45rem auto 0;
+    }
+
+    .closing {
+      margin: 2rem 0 0;
+      color: var(--muted);
+      font-size: 1.1rem;
+      font-style: italic;
+    }
+
+    .closing strong {
+      display: block;
+      margin-top: .15rem;
+      color: var(--wine);
+      font-family: var(--script);
+      font-size: 2.6rem;
+      font-weight: 400;
+      font-style: normal;
+    }
+
+    .scroll-reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition:
+        opacity .7s ease var(--reveal-delay, 0ms),
+        transform .7s cubic-bezier(.2, .7, .2, 1) var(--reveal-delay, 0ms);
+    }
+
+    .scroll-reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .celebrations,
+    .memories,
+    .venue,
+    .travel-tips,
+    .rsvp,
+    .weather,
+    .card-nav {
+      width: 100%;
+      max-width: 75rem;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .countdown { max-width: 56rem; }
+
+    @media (min-width: 1100px) {
+      .events { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .venue-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    .entry-blessing,
+    .ganesh,
+    .language-toggle:lang(hi) {
+      font-family: "Noto Serif Devanagari", serif;
+      letter-spacing: normal;
+      line-height: 1.7;
+    }
+
+    html[lang="hi"] {
+      --body: "Noto Serif Devanagari", serif;
+      --display: "Noto Serif Devanagari", serif;
+      --script: "Amita", "Noto Serif Devanagari", serif;
+    }
+
+    html[lang="hi"] :is(p, h1, h2, h3, a, button, span, figcaption, label, strong) {
+      letter-spacing: normal;
+      text-transform: none;
+    }
+
+    html[lang="hi"] :is(p, figcaption, label, .weather-label, .countdown-label) {
+      line-height: 1.8;
+    }
+
+    html[lang="hi"] #couple-names {
+      font-size: clamp(2.8rem, 11vw, 4.9rem);
+      line-height: 1.5;
+      text-shadow: 0 2px 0 rgba(215, 188, 124, .25);
+    }
+
+    html[lang="hi"] .ampersand {
+      margin: 0;
+      font-size: clamp(1.3rem, 5vw, 1.8rem);
+      line-height: 1.6;
+    }
+
+    html[lang="hi"] .entry-names {
+      margin: .6rem 0 1rem;
+      font-size: clamp(1.8rem, 7vw, 2.7rem);
+      line-height: 1.7;
+    }
+
+    html[lang="hi"] :is(.entry-title, .section-heading, .event h3, .venue-card h3, .tip-card h3) {
+      font-family: var(--script);
+      font-weight: 700;
+      line-height: 1.8;
+    }
+
+    html[lang="hi"] .section-heading { font-size: 1.15rem; }
+    html[lang="hi"] :is(.entry-title, .event h3, .venue-card h3, .tip-card h3) { font-size: 1.1rem; }
+    html[lang="hi"] .invite-copy { font-size: clamp(1rem, 3vw, 1.15rem); }
+    html[lang="hi"] :is(.eyebrow, .family-label, .event-date) { font-size: .78rem; }
+    html[lang="hi"] :is(.card-nav a, .map-link, .details-link, .entry-ribbon, .location) {
+      font-size: .82rem;
+      line-height: 1.8;
+    }
+    html[lang="hi"] .countdown-label { font-size: .72rem; }
+    html[lang="hi"] :is(.event-detail, .event-location, .tip-card p, .venue-card p, .rsvp-copy) { font-size: .95rem; }
+    html[lang="hi"] .closing { font-style: normal; }
+    html[lang="hi"] .closing strong {
+      margin-top: .6rem;
+      font-size: clamp(1.6rem, 6vw, 2.3rem);
+      line-height: 1.8;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      html[lang="hi"] :is(.entry-names, #couple-names, .invite-copy) {
+        animation: hindi-text-arrival 1s cubic-bezier(.2, .7, .2, 1) both;
+      }
+
+      html[lang="hi"] .invite-copy { animation-delay: .15s; }
+
+      html[lang="hi"] :is(.entry-title, .section-heading.is-visible, .closing.is-visible strong) {
+        animation: hindi-gold-bloom 1.8s ease-out both;
+      }
+
+      @keyframes hindi-text-arrival {
+        from { opacity: 0; transform: translateY(14px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+
+      @keyframes hindi-gold-bloom {
+        from { text-shadow: 0 0 16px rgba(167, 122, 42, .65); }
+        to { text-shadow: 0 1px 0 rgba(215, 188, 124, .2); }
+      }
+    }
+
+    @media (max-width: 768px) {
+      .card-nav { gap: .35rem; }
+
+      html[lang] .card-nav a,
+      html[lang] a.map-link {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        max-width: 100%;
+        padding: .6rem .65rem;
+        font-size: 1rem;
+        line-height: 1.5;
+        letter-spacing: normal;
+      }
+
+      .card-nav a { justify-content: center; }
+    }
+
+    @media (max-width: 520px) {
+      .invitation {
+        padding: max(5rem, env(safe-area-inset-top)) max(1.35rem, env(safe-area-inset-right)) max(2rem, env(safe-area-inset-bottom)) max(1.35rem, env(safe-area-inset-left));
+      }
+      .invitation::before { inset: .45rem; }
+      .portrait { margin-top: 1.4rem; }
+      .events { grid-template-columns: 1fr; }
+      .event { min-height: 0; }
+      .celebrations { margin-top: 2.2rem; }
+      .families,
+      .venue-cards,
+      .tip-grid { grid-template-columns: 1fr; }
+      .family { padding: .7rem; }
+      .gallery { grid-template-columns: 1fr; gap: .8rem; }
+      .memory { padding: .3rem .3rem .5rem; }
+      .memory figcaption { font-size: .8rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body class="gate-open">
+  <section class="entry-gate" id="entryGate" role="dialog" aria-modal="true" aria-labelledby="entryTitle">
+    <div class="entry-card">
+      <p class="entry-blessing" lang="hi">॥ श्री गणेशाय नमः ॥</p>
+      <h1 class="entry-title" id="entryTitle">With Lord Ganesha's Blessings</h1>
+      <p class="entry-names">Divya &amp; Saket</p>
+      <div class="entry-images">
+        <figure class="entry-image">
+          <img src="ganesh-mandap.png" alt="Lord Ganesha in a wedding mandap decorated with marigolds and diyas" fetchpriority="high">
+          <figcaption>With blessings for the celebration</figcaption>
+        </figure>
+      </div>
+      <div class="entry-ribbon-wrap">
+        <button class="entry-ribbon" type="button" id="enterInvitation">Enter the Invitation</button>
+      </div>
+    </div>
+  </section>
+  <button class="language-toggle" type="button" id="languageToggle" lang="hi" aria-label="Switch language to Hindi" aria-pressed="false">हिन्दी</button>
+  <div class="petal-field" id="petalField" aria-hidden="true"></div>
+  <a class="skip-link" href="#main">Skip to invitation</a>
+  <main class="page" id="main" tabindex="-1">
+    <article class="invitation" aria-labelledby="couple-names">
+      <p class="ganesh" lang="hi">॥ श्री गणेशाय नमः ॥</p>
+      <p class="eyebrow">Together with their families</p>
+      <div class="ornament" aria-hidden="true">✦</div>
+
+      <h1 id="couple-names" aria-label="Divya and Saket">Divya <span class="ampersand" aria-hidden="true">&amp;</span> Saket</h1>
+
+      <figure class="portrait">
+        <img src="DSC06440-anime.jpg" alt="An anime-inspired portrait of Divya and Saket smiling at each other" width="1024" height="1536" decoding="async">
+      </figure>
+
+      <p class="invite-copy">With the blessings of Lord Ganesha and the grace of our elders, we joyfully invite you to celebrate our wedding.</p>
+      <div class="families" aria-label="The couple's parents">
+        <div class="family">
+          <p class="family-label">Divya · Daughter of</p>
+          <p class="family-names">Madhuri Kumari &amp; Arun Kumar</p>
+        </div>
+        <div class="family">
+          <p class="family-label">Saket · Son of</p>
+          <p class="family-names">Baby Devi &amp; Niraj Kumar</p>
+        </div>
+      </div>
+      <p class="date">Tuesday, 9 February 2027</p>
+      <p class="location">Patna, Bihar</p>
+      <nav class="card-nav" aria-label="Invitation sections">
+        <a href="#countdown">Countdown</a>
+        <a href="#celebrations">Celebrations</a>
+        <a href="#memories">Memories</a>
+        <a href="#venue">Venue</a>
+        <a href="#travel-tips">Travel tips</a>
+        <a href="#patna-weather">Weather</a>
+      </nav>
+
+      <section class="countdown" id="countdown" aria-labelledby="countdown-title">
+        <h2 class="section-heading" id="countdown-title">Counting Down to the Vivah</h2>
+        <p class="countdown-subtitle">9 February 2027 · 7:00 PM · Patna</p>
+        <div class="countdown-units" aria-label="Time remaining">
+          <div class="countdown-unit"><span class="countdown-number" id="countdownDays">--</span><span class="countdown-label">Days</span></div>
+          <div class="countdown-unit"><span class="countdown-number" id="countdownHours">--</span><span class="countdown-label">Hours</span></div>
+          <div class="countdown-unit"><span class="countdown-number" id="countdownMinutes">--</span><span class="countdown-label">Minutes</span></div>
+          <div class="countdown-unit"><span class="countdown-number" id="countdownSeconds">--</span><span class="countdown-label">Seconds</span></div>
+        </div>
+        <p class="countdown-message" id="countdownMessage" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="celebrations" id="celebrations" aria-labelledby="celebrations-title">
+        <h2 class="section-heading" id="celebrations-title">The Wedding Celebrations</h2>
+        <div class="events">
+          <article class="event">
+            <img class="event-doodle" src="doodle-haldi.jpg" alt="" width="512" height="768" loading="lazy" decoding="async">
+            <p class="event-date">8 February 2027</p>
+            <h3>Matkor Pujan &amp; Haldi</h3>
+            <p class="event-detail">Matkor Pujan · Haldi Ceremony</p>
+            <p class="event-location">Home</p>
+            <a class="map-link" href="https://www.google.com/maps/place/Takshila+Apartment,+AG+Colony+Rd,+Patna,+Bihar+800014/@25.615159,85.0866871,17z/data=!3m1!4b1!4m6!3m5!1s0x39ed5797eddb05e9:0xe1eb60c1877cc437!8m2!3d25.6151432!4d85.08669!16s%2Fg%2F11p7b97312?entry=ttu&amp;g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer">Get directions to Haldi</a>
+          </article>
+          <article class="event">
+            <img class="event-doodle" src="doodle-sangeet.jpg" alt="" width="512" height="768" loading="lazy" decoding="async">
+            <p class="event-date">8 February 2027</p>
+            <h3>Sangeet</h3>
+            <p class="event-detail">Sangeet &amp; Dance</p>
+            <p class="event-location">Home</p>
+            <a class="map-link" href="https://www.google.com/maps/place/Takshila+Apartment,+AG+Colony+Rd,+Patna,+Bihar+800014/@25.615159,85.0866871,17z/data=!3m1!4b1!4m6!3m5!1s0x39ed5797eddb05e9:0xe1eb60c1877cc437!8m2!3d25.6151432!4d85.08669!16s%2Fg%2F11p7b97312?entry=ttu&amp;g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer">Get directions to Sangeet</a>
+          </article>
+          <article class="event">
+            <img class="event-doodle" src="doodle-vivah.jpg" alt="" width="512" height="768" loading="lazy" decoding="async">
+            <p class="event-date">9 February 2027</p>
+            <h3>Vivah</h3>
+            <p class="event-detail">Saptapadi · Kanyadaan · Mangalphera</p>
+            <p class="event-time">7:00 PM onwards</p>
+            <p class="event-location">Madhur Milan Banquet Hall, Patna, Bihar</p>
+            <a class="map-link" href="https://www.google.com/maps/place/Madhur+Milan+Banquet+hall/@25.6076447,84.8957798,10z/data=!4m10!1m2!2m1!1smadhur+milan!3m6!1s0x39ed572923d6a90b:0xb43ba0587c917a6f!8m2!3d25.6150722!4d85.0956286!15sCgxtYWRodXIgbWlsYW5aDiIMbWFkaHVyIG1pbGFukgEMYmFucXVldF9oYWxs4AEA!16s%2Fg%2F11fktzdmtp?entry=ttu&amp;g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer">Get directions to Madhur Milan</a>
+          </article>
+        </div>
+      </section>
+
+      <section class="memories" id="memories" aria-labelledby="memories-title">
+        <h2 class="section-heading" id="memories-title">Our Memories</h2>
+        <div class="gallery">
+          <figure class="memory">
+            <img src="DSC06477-anime.jpg" alt="An anime illustration of Divya and Saket standing together in blue outfits" width="1024" height="1536" loading="lazy" decoding="async">
+            <figcaption>Shared Smiles</figcaption>
+          </figure>
+          <figure class="memory">
+            <img src="DSC06481-anime.jpg" alt="An anime illustration of Divya and Saket sharing a quiet moment" width="1024" height="1536" loading="lazy" decoding="async">
+            <figcaption>A Quiet Moment</figcaption>
+          </figure>
+          <figure class="memory">
+            <img src="DSC07116-anime.jpg" alt="An anime illustration of Divya and Saket's ring ceremony" width="1024" height="1536" loading="lazy" decoding="async">
+            <figcaption>Forever Starts Here</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="venue" id="venue" aria-labelledby="venue-title">
+        <h2 class="section-heading" id="venue-title">Travel &amp; Venue Details</h2>
+        <div class="venue-cards">
+          <article class="venue-card">
+            <p class="family-label">Matkor &amp; Haldi · 8 February</p>
+            <h3>Home</h3>
+            <a class="map-link" href="https://www.google.com/maps/place/Takshila+Apartment,+AG+Colony+Rd,+Patna,+Bihar+800014/@25.615159,85.0866871,17z/data=!3m1!4b1!4m6!3m5!1s0x39ed5797eddb05e9:0xe1eb60c1877cc437!8m2!3d25.6151432!4d85.08669!16s%2Fg%2F11p7b97312?entry=ttu&amp;g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer">Get directions to Haldi</a>
+          </article>
+          <article class="venue-card">
+            <p class="family-label">Sangeet · 8 February</p>
+            <h3>Home</h3>
+            <a class="map-link" href="https://www.google.com/maps/place/Takshila+Apartment,+AG+Colony+Rd,+Patna,+Bihar+800014/@25.615159,85.0866871,17z/data=!3m1!4b1!4m6!3m5!1s0x39ed5797eddb05e9:0xe1eb60c1877cc437!8m2!3d25.6151432!4d85.08669!16s%2Fg%2F11p7b97312?entry=ttu&amp;g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer">Get directions to Sangeet</a>
+          </article>
+          <article class="venue-card">
+            <p class="family-label">Wedding celebrations</p>
+            <h3>Madhur Milan Banquet Hall</h3>
+            <p>Vivah · 9 February · 7:00 PM onwards · Patna, Bihar</p>
+            <a class="map-link" href="https://www.google.com/maps/place/Madhur+Milan+Banquet+hall/@25.6076447,84.8957798,10z/data=!4m10!1m2!2m1!1smadhur+milan!3m6!1s0x39ed572923d6a90b:0xb43ba0587c917a6f!8m2!3d25.6150722!4d85.0956286!15sCgxtYWRodXIgbWlsYW5aDiIMbWFkaHVyIG1pbGFukgEMYmFucXVldF9oYWxs4AEA!16s%2Fg%2F11fktzdmtp?entry=ttu&amp;g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer">Get directions to Madhur Milan</a>
+          </article>
+        </div>
+        <p class="rsvp-copy" style="margin-top:1rem">For travel assistance, please get in touch with the families.</p>
+        <p class="rsvp-copy">Contact: +91 XXXXX XXXXX <small>(number placeholder from the source invitation)</small></p>
+      </section>
+
+      <section class="travel-tips" id="travel-tips" aria-labelledby="travel-tips-title">
+        <h2 class="section-heading" id="travel-tips-title">Travel Tips for Patna</h2>
+        <div class="tip-grid">
+          <article class="tip-card">
+            <h3>Arriving by air</h3>
+            <p>Patna is served by Jay Prakash Narayan Airport (PAT). Arrange a pickup in advance or check an app-based or authorised taxi at arrival.</p>
+            <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Jay+Prakash+Narayan+Airport%2C+Patna" target="_blank" rel="noopener noreferrer">Open airport map</a>
+          </article>
+          <article class="tip-card">
+            <h3>Arriving by train</h3>
+            <p>Patna Junction (PNBE) is a major rail hub. Check the station name on your ticket, as trains may use different stations in the Patna area.</p>
+            <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Patna+Junction+Railway+Station" target="_blank" rel="noopener noreferrer">Open station map</a>
+          </article>
+          <article class="tip-card">
+            <h3>Getting around</h3>
+            <p>Allow extra time for city traffic, especially for evening journeys. Confirm the pickup point and fare before setting off by taxi or auto.</p>
+          </article>
+          <article class="tip-card">
+            <h3>Plan your stay</h3>
+            <p>Choose accommodation with your route to Madhur Milan Banquet Hall in mind. Save the venue map and confirm local travel plans with the families.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="weather" id="patna-weather" aria-labelledby="weather-title">
+        <h2 class="section-heading" id="weather-title">February Weather in Patna</h2>
+        <p class="weather-summary">Historical February averages are usually warm in the afternoon and cooler in the evening. These are climate averages, not a forecast for the wedding date; please check the forecast closer to your trip.</p>
+        <div class="weather-stats" aria-label="Typical February weather">
+          <div class="weather-stat"><span class="weather-value">~27°C</span><span class="weather-label">Average daytime high</span></div>
+          <div class="weather-stat"><span class="weather-value">~14°C</span><span class="weather-label">Average nighttime low</span></div>
+          <div class="weather-stat"><span class="weather-value">~16 mm</span><span class="weather-label">Rain over about 2–3 days</span></div>
+        </div>
+        <p class="weather-summary">Light layers are useful for cooler evenings and early mornings.</p>
+        <p class="weather-source">Historical February averages (1991–2025): <a href="https://weatherandclimate.com/india/patna/february" target="_blank" rel="noopener noreferrer">Patna weather and climate</a>.</p>
+      </section>
+
+      <section class="rsvp" aria-labelledby="rsvp-title">
+        <h2 class="section-heading" id="rsvp-title">Your Presence, Our Blessing</h2>
+        <p class="rsvp-copy">Your presence will make our celebration more memorable. Come, celebrate love with us.</p>
+        <div class="action-row">
+          <button class="details-link" type="button" id="calendarBtn">Save the wedding date</button>
+          <button class="details-link" type="button" id="shareBtn">Share this invitation</button>
+        </div>
+        <p class="action-status" id="actionStatus" role="status" aria-live="polite"></p>
+      </section>
+
+      <div class="music">
+        <label for="weddingMusic">A little music for the celebration</label>
+        <audio id="weddingMusic" controls preload="none">
+          <source src="Music2.mp3" type="audio/mpeg">
+          Your browser does not support audio playback.
+        </audio>
+      </div>
+
+      <p class="closing">Ganpati Bappa Morya!<br>With Lord Ganesha's blessings, a beautiful forever begins.<strong>Divya &amp; Saket</strong></p>
+    </article>
+  </main>
+  <script>
+    const entryGate = document.getElementById('entryGate');
+    const enterInvitation = document.getElementById('enterInvitation');
+    const invitationPage = document.getElementById('main');
+    const skipLink = document.querySelector('.skip-link');
+    const petalField = document.getElementById('petalField');
+    const actionStatus = document.getElementById('actionStatus');
+    const languageToggle = document.getElementById('languageToggle');
+    let currentLanguage = 'en';
+    let currentStatusKey = '';
+
+    const statusMessages = {
+      calendarSaved: {
+        en: 'The wedding date has been downloaded for your calendar.',
+        hi: 'विवाह की तारीख आपके कैलेंडर के लिए डाउनलोड हो गई है।'
+      },
+      sharingUnavailable: {
+        en: 'Sharing is not available right now.',
+        hi: 'अभी साझा करना उपलब्ध नहीं है।'
+      },
+      invitationCopied: {
+        en: 'Invitation details and link copied to clipboard.',
+        hi: 'आमंत्रण का विवरण और लिंक क्लिपबोर्ड पर कॉपी हो गया है।'
+      },
+      shareFallback: {
+        en: 'Copy this page link from your browser to share the invitation.',
+        hi: 'आमंत्रण साझा करने के लिए इस पेज का लिंक कॉपी करें।'
+      }
+    };
+
+    function showStatus(key) {
+      currentStatusKey = key;
+      actionStatus.textContent = statusMessages[key][currentLanguage];
+    }
+
+    const hindiTranslations = {
+      "With Lord Ganesha's Blessings": 'भगवान श्री गणेश के आशीर्वाद से',
+      'Divya & Saket': 'दिव्या और साकेत',
+      '&': 'और',
+      'With blessings for the celebration': 'इस शुभ उत्सव के लिए आशीर्वाद',
+      'Enter the Invitation': 'आमंत्रण में प्रवेश करें',
+      'Skip to invitation': 'सीधे आमंत्रण पर जाएँ',
+      'Together with their families': 'अपने परिवारों के साथ',
+      Saket: 'साकेत',
+      Divya: 'दिव्या',
+      'With the blessings of Lord Ganesha and the grace of our elders, we joyfully invite you to celebrate our wedding.': 'भगवान श्री गणेश और अपने बड़ों के आशीर्वाद से, हम आपको अपने विवाह समारोह में सादर आमंत्रित करते हैं।',
+      'Saket · Son of': 'साकेत · सुपुत्र',
+      'Baby Devi & Niraj Kumar': 'बेबी देवी एवं नीरज कुमार',
+      'Divya · Daughter of': 'दिव्या · सुपुत्री',
+      'Madhuri Kumari & Arun Kumar': 'माधुरी कुमारी एवं अरुण कुमार',
+      'Tuesday, 9 February 2027': 'मंगलवार, 9 फ़रवरी 2027',
+      'Patna, Bihar': 'पटना, बिहार',
+      Countdown: 'उलटी गिनती',
+      Celebrations: 'समारोह',
+      Memories: 'यादें',
+      Venue: 'स्थल',
+      'Travel tips': 'यात्रा सुझाव',
+      Weather: 'मौसम',
+      'Counting Down to the Vivah': 'विवाह तक शेष समय',
+      '9 February 2027 · 7:00 PM · Patna': '9 फ़रवरी 2027 · शाम 7:00 बजे · पटना',
+      Days: 'दिन',
+      Hours: 'घंटे',
+      Minutes: 'मिनट',
+      Seconds: 'सेकंड',
+      'The Wedding Celebrations': 'विवाह समारोह',
+      'Matkor Pujan & Haldi': 'मटकोर पूजन और हल्दी',
+      'Matkor Pujan · Haldi Ceremony': 'मटकोर पूजन · हल्दी समारोह',
+      Home: 'घर',
+      'Get directions to Haldi': 'हल्दी के लिए मार्ग देखें',
+      '8 February 2027': '8 फ़रवरी 2027',
+      Sangeet: 'संगीत',
+      'Sangeet & Dance': 'संगीत और नृत्य',
+      'Get directions to Sangeet': 'संगीत के लिए मार्ग देखें',
+      '9 February 2027': '9 फ़रवरी 2027',
+      Vivah: 'विवाह',
+      'Saptapadi · Kanyadaan · Mangalphera': 'सप्तपदी · कन्यादान · मंगलफेरे',
+      '7:00 PM onwards': 'शाम 7:00 बजे से',
+      'Madhur Milan Banquet Hall, Patna, Bihar': 'मधुर मिलन बैंक्वेट हॉल, पटना, बिहार',
+      'Get directions to Madhur Milan': 'मधुर मिलन का मार्ग देखें',
+      'Our Memories': 'हमारी यादें',
+      'Shared Smiles': 'साझी मुस्कानें',
+      'A Quiet Moment': 'सुकून का एक पल',
+      'Forever Starts Here': 'सदा के साथ की शुरुआत',
+      'Travel & Venue Details': 'यात्रा और स्थल विवरण',
+      'Matkor & Haldi · 8 February': 'मटकोर और हल्दी · 8 फ़रवरी',
+      'Sangeet · 8 February': 'संगीत · 8 फ़रवरी',
+      'Wedding celebrations': 'विवाह समारोह',
+      'Madhur Milan Banquet Hall': 'मधुर मिलन बैंक्वेट हॉल',
+      'Vivah · 9 February · 7:00 PM onwards · Patna, Bihar': 'विवाह · 9 फ़रवरी · शाम 7:00 बजे से · पटना, बिहार',
+      'For travel assistance, please get in touch with the families.': 'यात्रा सहायता के लिए कृपया परिवारजनों से संपर्क करें।',
+      'Contact: +91 XXXXX XXXXX': 'संपर्क: +91 XXXXX XXXXX',
+      '(number placeholder from the source invitation)': '(मूल आमंत्रण में फ़ोन नंबर का स्थानापन्न)',
+      'Travel Tips for Patna': 'पटना के लिए यात्रा सुझाव',
+      'Arriving by air': 'हवाई मार्ग से आगमन',
+      'Patna is served by Jay Prakash Narayan Airport (PAT). Arrange a pickup in advance or check an app-based or authorised taxi at arrival.': 'पटना में जय प्रकाश नारायण हवाई अड्डा (PAT) है। पहले से पिकअप तय करें या पहुँचने पर ऐप-आधारित अथवा अधिकृत टैक्सी लें।',
+      'Open airport map': 'हवाई अड्डे का नक्शा खोलें',
+      'Arriving by train': 'रेल मार्ग से आगमन',
+      'Patna Junction (PNBE) is a major rail hub. Check the station name on your ticket, as trains may use different stations in the Patna area.': 'पटना जंक्शन (PNBE) एक प्रमुख रेलवे केंद्र है। टिकट पर स्टेशन का नाम जाँच लें, क्योंकि पटना क्षेत्र में ट्रेनें अलग-अलग स्टेशनों पर रुक सकती हैं।',
+      'Open station map': 'स्टेशन का नक्शा खोलें',
+      'Getting around': 'शहर में आवागमन',
+      'Allow extra time for city traffic, especially for evening journeys. Confirm the pickup point and fare before setting off by taxi or auto.': 'शहर के यातायात के लिए अतिरिक्त समय रखें, खासकर शाम की यात्रा में। टैक्सी या ऑटो से निकलने से पहले पिकअप स्थान और किराया तय कर लें।',
+      'Plan your stay': 'ठहरने की योजना',
+      'Choose accommodation with your route to Madhur Milan Banquet Hall in mind. Save the venue map and confirm local travel plans with the families.': 'मधुर मिलन बैंक्वेट हॉल तक पहुँचने के मार्ग को ध्यान में रखकर ठहरने की जगह चुनें। स्थल का नक्शा सहेजें और यात्रा की योजना परिवार से तय करें।',
+      'February Weather in Patna': 'पटना में फ़रवरी का मौसम',
+      'Historical February averages are usually warm in the afternoon and cooler in the evening. These are climate averages, not a forecast for the wedding date; please check the forecast closer to your trip.': 'फ़रवरी के ऐतिहासिक औसत के अनुसार, दोपहर आमतौर पर गर्म और शाम ठंडी रहती है। ये जलवायु औसत हैं, विवाह की तारीख का पूर्वानुमान नहीं; यात्रा के नज़दीक मौसम की जानकारी जाँचें।',
+      '~27°C': 'लगभग 27°C',
+      'Average daytime high': 'दिन का औसत अधिकतम',
+      '~14°C': 'लगभग 14°C',
+      'Average nighttime low': 'रात का औसत न्यूनतम',
+      '~16 mm': 'लगभग 16 मिमी',
+      'Rain over about 2–3 days': 'लगभग 2–3 वर्षा वाले दिन',
+      'Light layers are useful for cooler evenings and early mornings.': 'ठंडी शामों और सुबह के लिए हल्के गर्म कपड़े उपयोगी रहेंगे।',
+      'Historical February averages (1991–2025):': 'फ़रवरी के ऐतिहासिक औसत (1991–2025):',
+      'Patna weather and climate': 'पटना का मौसम और जलवायु',
+      'Your Presence, Our Blessing': 'आपकी उपस्थिति, हमारा आशीर्वाद',
+      'Your presence will make our celebration more memorable. Come, celebrate love with us.': 'आपकी उपस्थिति हमारे समारोह को यादगार बनाएगी। आइए, हमारे साथ प्रेम का उत्सव मनाएँ।',
+      'Save the wedding date': 'विवाह की तारीख सहेजें',
+      'Share this invitation': 'आमंत्रण साझा करें',
+      'A little music for the celebration': 'समारोह के लिए मधुर संगीत',
+      'Your browser does not support audio playback.': 'आपका ब्राउज़र ऑडियो चलाने का समर्थन नहीं करता।',
+      'Ganpati Bappa Morya!': 'गणपति बप्पा मोरया!',
+      "With Lord Ganesha's blessings, a beautiful forever begins.": 'भगवान श्री गणेश के आशीर्वाद से, सुंदर जीवन की शुरुआत होती है।'
+    };
+
+    const translatableTextNodes = [];
+    const textWalker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    while (textWalker.nextNode()) {
+      const node = textWalker.currentNode;
+      const key = node.nodeValue.trim();
+      if (Object.prototype.hasOwnProperty.call(hindiTranslations, key)) {
+        translatableTextNodes.push({ node, original: node.nodeValue, key });
+      }
+    }
+
+    const localizedAttributes = [
+      [document.querySelector('#entryGate .entry-image img'), 'alt', 'Lord Ganesha in a wedding mandap decorated with marigolds and diyas', 'गेंदा फूलों और दीपों से सजे विवाह मंडप में भगवान श्री गणेश'],
+      [document.querySelector('.portrait img'), 'alt', 'An anime-inspired portrait of Divya and Saket smiling at each other', 'एक-दूसरे को देखकर मुस्कुराते दिव्या और साकेत का एनीमे शैली का चित्र'],
+      [document.querySelector('.memory img'), 'alt', 'An anime illustration of Divya and Saket standing together in blue outfits', 'नीले परिधानों में साथ खड़े दिव्या और साकेत का एनीमे शैली का चित्र'],
+      [document.querySelector('.memory:nth-of-type(2) img'), 'alt', 'An anime illustration of Divya and Saket sharing a quiet moment', 'सुकून भरा पल साझा करते दिव्या और साकेत का एनीमे शैली का चित्र'],
+      [document.querySelector('.memory:nth-of-type(3) img'), 'alt', "An anime illustration of Divya and Saket's ring ceremony", 'दिव्या और साकेत की अंगूठी की रस्म का एनीमे शैली का चित्र'],
+      [document.querySelector('#couple-names'), 'aria-label', 'Divya and Saket', 'दिव्या और साकेत'],
+      [document.querySelector('.families'), 'aria-label', "The couple's parents", 'वर-वधू के माता-पिता'],
+      [document.querySelector('.card-nav'), 'aria-label', 'Invitation sections', 'आमंत्रण के अनुभाग'],
+      [document.querySelector('.countdown-units'), 'aria-label', 'Time remaining', 'शेष समय'],
+      [document.querySelector('.weather-stats'), 'aria-label', 'Typical February weather', 'फ़रवरी का सामान्य मौसम']
+    ];
+
+    function setLanguage(language) {
+      currentLanguage = language;
+      document.documentElement.lang = language;
+
+      translatableTextNodes.forEach(({ node, original, key }) => {
+        if (language === 'en') {
+          node.nodeValue = original;
+          return;
+        }
+
+        const leadingWhitespace = original.match(/^\s*/)[0];
+        const trailingWhitespace = original.match(/\s*$/)[0];
+        node.nodeValue = `${leadingWhitespace}${hindiTranslations[key]}${trailingWhitespace}`;
+      });
+
+      localizedAttributes.forEach(([element, attribute, english, hindi]) => {
+        if (element) element.setAttribute(attribute, language === 'hi' ? hindi : english);
+      });
+
+      document.title = language === 'hi'
+        ? 'दिव्या और साकेत — विवाह आमंत्रण'
+        : 'Divya & Saket — Wedding Invitation';
+      document.querySelector('meta[name="description"]').content = language === 'hi'
+        ? 'दिव्या और साकेत के विवाह का आमंत्रण। पटना, बिहार में विवाह समारोह में शामिल हों।'
+        : 'A wedding invitation from Divya and Saket. Join us in Patna, Bihar, as we celebrate their wedding.';
+      languageToggle.textContent = language === 'hi' ? 'English' : 'हिन्दी';
+      languageToggle.lang = language === 'hi' ? 'en' : 'hi';
+      languageToggle.setAttribute('aria-label', language === 'hi' ? 'Switch language to English' : 'भाषा हिंदी में बदलें');
+      languageToggle.setAttribute('aria-pressed', String(language === 'hi'));
+      if (currentStatusKey) showStatus(currentStatusKey);
+    }
+
+    languageToggle.addEventListener('click', () => {
+      setLanguage(currentLanguage === 'en' ? 'hi' : 'en');
+      updateCountdown();
+    });
+    setLanguage('en');
+
+    invitationPage.setAttribute('inert', '');
+    invitationPage.setAttribute('aria-hidden', 'true');
+    skipLink.setAttribute('tabindex', '-1');
+
+    const revealTargets = document.querySelectorAll(
+      '.section-heading, .countdown-subtitle, .countdown-unit, .family, .event, ' +
+      '.memory, .venue-card, .tip-card, .weather-summary, .weather-stat, ' +
+      '.weather-source, .rsvp-copy, .action-row, .music, .closing'
+    );
+
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { rootMargin: '0px 0px -6% 0px', threshold: 0.12 });
+
+      revealTargets.forEach((element, index) => {
+        element.classList.add('scroll-reveal');
+        element.style.setProperty('--reveal-delay', `${(index % 4) * 80}ms`);
+        revealObserver.observe(element);
+      });
+    }
+
+    function showerPetals() {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      const count = window.innerWidth < 640 ? 32 : 48;
+
+      for (let index = 0; index < count; index += 1) {
+        const petal = document.createElement('img');
+        petal.className = 'falling-petal';
+        petal.src = 'rose-petal.png';
+        petal.alt = '';
+        petal.style.left = `${Math.random() * 100}%`;
+        petal.style.width = `${18 + Math.random() * 18}px`;
+        petal.style.setProperty('--petal-drift', `${Math.random() * 150 - 75}px`);
+        petal.style.setProperty('--petal-duration', `${6 + Math.random() * 4}s`);
+        petal.style.setProperty('--petal-delay', `${Math.random() * 1.4}s`);
+        petal.addEventListener('animationend', () => petal.remove(), { once: true });
+        petalField.appendChild(petal);
+      }
+    }
+
+    enterInvitation.addEventListener('click', () => {
+      enterInvitation.disabled = true;
+      invitationPage.removeAttribute('inert');
+      invitationPage.removeAttribute('aria-hidden');
+      skipLink.removeAttribute('tabindex');
+      document.body.classList.remove('gate-open');
+      invitationPage.focus();
+      window.scrollTo(0, 0);
+      entryGate.classList.add('is-opening');
+      showerPetals();
+      window.setTimeout(() => entryGate.remove(), 800);
+    });
+
+    const weddingAt = new Date('2027-02-09T19:00:00+05:30').getTime();
+    const countdownFields = {
+      days: document.getElementById('countdownDays'),
+      hours: document.getElementById('countdownHours'),
+      minutes: document.getElementById('countdownMinutes'),
+      seconds: document.getElementById('countdownSeconds')
+    };
+    const countdownMessage = document.getElementById('countdownMessage');
+
+    function updateCountdown() {
+      const remaining = weddingAt - Date.now();
+      if (remaining <= 0) {
+        Object.values(countdownFields).forEach((field) => { field.textContent = '00'; });
+        countdownMessage.textContent = currentLanguage === 'hi'
+          ? 'विवाह समारोह आरंभ हो गया है!'
+          : 'The wedding celebration has begun!';
+        window.clearInterval(countdownInterval);
+        return;
+      }
+
+      const values = {
+        days: Math.floor(remaining / 86400000),
+        hours: Math.floor((remaining % 86400000) / 3600000),
+        minutes: Math.floor((remaining % 3600000) / 60000),
+        seconds: Math.floor((remaining % 60000) / 1000)
+      };
+
+      Object.entries(values).forEach(([unit, value]) => {
+        countdownFields[unit].textContent = String(value).padStart(2, '0');
+      });
+    }
+
+    const countdownInterval = window.setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    document.getElementById('calendarBtn').addEventListener('click', () => {
+      const event = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Divya and Saket//Wedding Invitation//EN',
+        'BEGIN:VEVENT',
+        `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '')}`,
+        'UID:saket-divya-wedding-20270209@invitation',
+        `SUMMARY:${currentLanguage === 'hi' ? 'दिव्या और साकेत का विवाह' : 'Divya and Saket - Wedding'}`,
+        'DTSTART:20270209T133000Z',
+        `LOCATION:${currentLanguage === 'hi' ? 'मधुर मिलन बैंक्वेट हॉल, पटना, बिहार' : 'Madhur Milan Banquet Hall, Patna, Bihar'}`,
+        `DESCRIPTION:${currentLanguage === 'hi' ? 'दिव्या और साकेत का विवाह समारोह। सप्तपदी, कन्यादान और मंगलफेरे।' : 'Vivah ceremony of Divya and Saket. Saptapadi, Kanyadaan and Mangalphera.'}`,
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+      const file = new Blob([event], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(file);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'Divya-Saket-Wedding.ics';
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showStatus('calendarSaved');
+    });
+
+    document.getElementById('shareBtn').addEventListener('click', async () => {
+      const invitation = {
+        title: currentLanguage === 'hi' ? 'दिव्या और साकेत — विवाह आमंत्रण' : 'Divya & Saket — Wedding Invitation',
+        text: currentLanguage === 'hi'
+          ? 'दिव्या और साकेत के विवाह में शामिल हों। 9 फ़रवरी 2027, शाम 7:00 बजे, मधुर मिलन बैंक्वेट हॉल, पटना, बिहार।'
+          : 'Join Divya and Saket for their wedding on 9 February 2027 at 7:00 PM at Madhur Milan Banquet Hall, Patna, Bihar.',
+        url: window.location.href
+      };
+
+      if (navigator.share) {
+        try {
+          await navigator.share(invitation);
+        } catch (error) {
+          if (error.name !== 'AbortError') showStatus('sharingUnavailable');
+        }
+        return;
+      }
+
+      if (navigator.clipboard && window.isSecureContext) {
+        try {
+          await navigator.clipboard.writeText(`${invitation.text} ${invitation.url}`);
+          showStatus('invitationCopied');
+        } catch {
+          showStatus('shareFallback');
+        }
+      } else {
+        showStatus('shareFallback');
+      }
+    });
+  </script>
+</body>
+</html>
